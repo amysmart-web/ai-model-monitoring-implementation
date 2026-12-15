@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Alert Suppression Window: Reopen on Time</title>
+<meta name="description" content="Rehearse a maintenance suppression window that quiets one expected alert and proves that a genuine warning still reaches the duty operator.">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+<link rel="canonical" href="https://ai-model-monitoring-implementation.onrender.com/ai-alert-suppression-window/">
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Alert Suppression Window: Reopen on Time</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI alert suppression window should cover the expected noise from maintenance and end when the work is over. In this drill a fictional team pauses notifications about a data feed during an agreed maintenance period. The duty operator also needs to see other faults during the window and confirm the feed resumes afterwards.</p>
+<p>Paloren's website describes <a href="https://paloren.ai">its implementation and rollout services</a> for readers planning a maintenance window for an AI monitoring service.</p>
+</header>
+<h2>Define the exact alert to quiet</h2>
+<p>Name the signal and source the maintenance will affect. Include the start time, end time and reason in the record. A service-wide silence is easy to enter and difficult for a second operator to assess during a shift. In the fictional drill, only the missing audit-feed update alert for stream W7 is affected. Other signals keep their usual route to the duty desk.</p>
+<p>Agree how the operator will know whether the underlying monitor still observes events during the window. Keep raw monitor state visible when notifications are suppressed, where the tooling supports it. A muted alert can still measure whether data stopped as expected. The operator should have a way to tell when the stream last updated before maintenance and when it first caught up.</p>
+<h2>Stage three different events</h2>
+<table>
+<thead>
+<tr><th>Time</th><th>Fictional event</th><th>Duty operator expects</th></tr>
+</thead>
+<tbody>
+<tr><td>10:04</td><td>W7 feed stops during the 10:00 to 10:20 window</td><td>Raw monitor state records the gap. W7 notice stays quiet.</td></tr>
+<tr><td>10:09</td><td>Draft generation queue develops a separate fault</td><td>Incoming notice for the draft queue and a normal acknowledgement path</td></tr>
+<tr><td>10:22</td><td>W7 remains stalled after the window</td><td>A live notice based on the next scheduled check</td></tr>
+</tbody>
+</table>
+<p>The operator also runs a recovery case where W7 reconnects at 10:17. In that case the interim W7 notification stays quiet and the operator checks the original stream health at 10:20. A fresh event should be visible with its expected source reference, even though no alert was necessary. The maintenance lead records that evidence beside the suppression entry.</p>
+<p>In the failed example the notice at 10:22 does not arrive. The duty operator reads the suppression record and finds it remains active until manually cleared. Treat that as a failed exercise. The repair adds an explicit end and a check the next duty operator can see. Re-run the failure case from a fresh staged window to account for expiration behaviour.</p>
+<section class="panel takeaways">
+<h2>Rehearse a delayed maintenance finish</h2>
+<p>If the operator needs more time, enter an extension with a new end time and owner. Keep the earlier end visible in the history. In the fictional team, a request to extend W7 to 10:35 stays open until the duty owner records agreement. Someone joining the shift can see both when the team originally planned to reopen monitoring and why it changed.</p>
+<p>Test an extension while leaving the separate draft queue signal active. The extension should apply only to W7. Ask the operator to identify which signal is protected and who will remove or renew the extension. A handoff that names the maintenance project but gives no condition for ending silence can leave an important stream without a listener.</p>
+</section>
+<section class="panel action">
+<h2>Save the results of the next check</h2>
+<p>Put the intended scope, window, observer and alert evidence on one record. After the expiry time, check both the raw source state and the notification path. The suppression passes if the expected gap stays quiet, the unrelated alert reaches its owner and a persistent W7 gap becomes actionable once the timer ends.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren provides <a href="https://paloren.ai">AI implementation and integration services</a>.</p>
+</article></main>
+</body>
+</html>
