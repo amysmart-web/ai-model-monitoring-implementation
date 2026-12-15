@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Delayed Label Feeds: Show What Is Missing</title>
+<meta name="description" content="Build a delay-aware monitoring report that separates the accuracy of reviewed cases from the volume of cases that still lack a label.">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+<link rel="canonical" href="https://ai-model-monitoring-implementation.onrender.com/ai-delayed-label-feeds/">
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Delayed Label Feeds: Show What Is Missing</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI delayed label feed can make a monitoring report look healthy while the hardest cases are still waiting for a verdict. This exercise builds a report that carries the observation window, label coverage and age of unresolved cases beside the accuracy result.</p>
+<p>Paloren outlines <a href="https://paloren.ai">its integration and rollout work</a> as background for deciding how to show delayed evaluation labels.</p>
+</header>
+<h2>Set two clocks for the report</h2>
+<p>The case event clock says when the work happened. The label clock says when somebody recorded the judgement. Use the event time to choose the cases and the label time to freeze what reviewers knew at a given cut. Otherwise the reporting query can inadvertently move a Tuesday case into Thursday when its review arrives. Keep the case identifier in both records so a late update can be added to the original cohort.</p>
+<p>Decide how long to wait before calling a cohort mature. The choice should reflect your review process. Someone on a weekday triage rota may be able to label desk enquiries quickly while an escalated decision depends on a later callback. Keep those pathways visible in the report. If the long pathway is more common on Friday, a premature comparison of two days can mostly measure staffing.</p>
+<h2>Read the fictional Wednesday report</h2>
+<p>A team sends one hundred completed cases to review. At the first cut it has labels for sixty. The reviewers marked fifty-four of those correct. The remaining forty unresolved cases are concentrated in a pathway which requires verification by a different team.</p>
+<table>
+<thead>
+<tr><th>Report cut</th><th>Labels present</th><th>Marked correct</th><th>Correct among labelled</th></tr>
+</thead>
+<tbody>
+<tr><td>Wednesday evening</td><td>60 of 100</td><td>54</td><td>90 percent</td></tr>
+<tr><td>Friday morning</td><td>90 of 100</td><td>75</td><td>About 83 percent</td></tr>
+<tr><td>Monday morning</td><td>100 of 100</td><td>81</td><td>81 percent</td></tr>
+</tbody>
+</table>
+<p>The thirty labels arriving between Wednesday and Friday include twenty-one correct cases. Of the final ten, six are correct. The Wednesday figure accurately describes the labelled subset. It cannot answer how the whole group performed. The source population did not change overnight. The later report changed because more results arrived.</p>
+<p>Display the number of unlabelled cases after the accuracy column. If sorting is offered, default to the cohort date. Somebody comparing the Friday cut to Wednesday needs to recognise the same hundred records. A cut made after the last result should include the time of the last label in the notes.</p>
+<section class="panel takeaways">
+<h2>Give the duty operator an overdue decision</h2>
+<p>For this exercise the group expects at least ninety labels per hundred by Friday morning. Crossing that milestone lets the operator distribute a provisional report with coverage attached. Once all cases have a judgement, the operator publishes the complete cohort view. If the Friday count had been eighty-five, the operator would investigate the outstanding pathway, mark the cohort incomplete and leave the performance decision open.</p>
+<p>Check that a corrected label replaces the displayed judgement for the same case. During the drill, deliberately amend one review result and confirm the denominator stays constant. Keep the original label and correction in the audit history so a person comparing two reporting cuts can reproduce either one.</p>
+</section>
+<section class="panel action">
+<h2>Draft the report footer</h2>
+<p>Add a footer that gives the date range of cases, the moment at which labels were frozen and the condition required for final status. Ask someone receiving the report to identify how many cases still need attention and who owns them. Their answer should follow from the report itself. A bare accuracy number cannot carry that handover.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren provides <a href="https://paloren.ai">AI implementation services</a>.</p>
+</article></main>
+</body>
+</html>
