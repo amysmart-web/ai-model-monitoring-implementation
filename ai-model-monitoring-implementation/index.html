@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Model Monitoring Implementation: Test Alert Ownership</title>
+<meta name="description" content="Test alert ownership in a fictional AI model monitoring implementation with an alert routing sheet, a timed drill script and pass conditions.">
+<link rel="canonical" href="https://ai-model-monitoring-implementation.onrender.com/ai-model-monitoring-implementation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+</style>
+
+</head>
+<body>
+<main><article>
+<h1>AI Model Monitoring Implementation: Test Alert Ownership</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI model monitoring implementation has a weak point that no dashboard shows: an alert that fires with nobody assigned to it. You will fill in a fictional alert routing sheet, run a timed drill against it, and score the result.</p>
+<p>Paloren sets out <a href="https://paloren.ai">how it puts AI systems in place</a> as background for testing who owns each model alert and how fast it is acknowledged.</p>
+<h2>The sheet before the drill</h2>
+<p>Everything here is invented. A lending team monitors a model that ranks applications for manual review. Three alerts were configured last month, and the routing sheet looks like this.</p>
+<table>
+<thead>
+<tr><th>Alert</th><th>Fires when</th><th>Sent to</th><th>Acknowledge within</th><th>Backup</th></tr>
+</thead>
+<tbody>
+<tr><td>Input drift</td><td>A key field shifts beyond the agreed band</td><td>Monitoring channel</td><td>not set</td><td>not set</td></tr>
+<tr><td>Review queue spike</td><td>Queue doubles in one hour</td><td>Operations lead</td><td>30 minutes</td><td>not set</td></tr>
+<tr><td>Score collapse</td><td>Most scores fall in one narrow band</td><td>Model owner</td><td>15 minutes</td><td>Model owner's deputy</td></tr>
+</tbody>
+</table>
+<p>Only the last row is complete. "Monitoring channel" is a place, not a person, so drift alerts could sit unread overnight.</p>
+<h2>Plan the drill</h2>
+<p>A drill checks the route, not the model. Pick one alert, decide when it will be triggered, and keep the schedule from the first responder so you measure an ordinary reaction.</p>
+<pre><code>Drill: input drift, planted at 16:00 on a weekday
+Observer: a colleague with no part in the response
+Record: time of alert, time first human opens it,
+        name of role who acknowledged, action taken
+Stop rule: if nobody acknowledges within 60 minutes,
+           the observer rings the model owner and ends the drill</code></pre>
+<p>At 16:00 the drift alert fires. The first person to look is the operations lead, who only glances at the channel the next morning at 08:30. The observer's record shows 16 hours and 30 minutes to acknowledgement.</p>
+<h2>Score the result</h2>
+<p>Use a simple scale for each alert.</p>
+<table>
+<thead>
+<tr><th>Level</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>No acknowledgement before the stop rule</td></tr>
+<tr><td>1</td><td>Acknowledged late, or by someone with no authority to act</td></tr>
+<tr><td>2</td><td>Acknowledged on time by the named role, no clear next action</td></tr>
+<tr><td>3</td><td>Acknowledged on time, next action recorded and handed on</td></tr>
+</tbody>
+</table>
+<p>The drift alert scores 0 in the drill because the stop rule had to end it. Review queue spike would likely score 1 or 2 depending on the backup. Score collapse is the only row that could reach 3.</p>
+<h2>Repair the sheet</h2>
+<p>Make each missing cell concrete and test again.</p>
+<table>
+<thead>
+<tr><th>Alert</th><th>Sent to</th><th>Acknowledge within</th><th>Backup</th></tr>
+</thead>
+<tbody>
+<tr><td>Input drift</td><td>Data steward, direct notification</td><td>30 minutes in working hours</td><td>Operations lead</td></tr>
+<tr><td>Review queue spike</td><td>Operations lead</td><td>30 minutes</td><td>Data steward</td></tr>
+<tr><td>Score collapse</td><td>Model owner</td><td>15 minutes</td><td>Model owner's deputy</td></tr>
+</tbody>
+</table>
+<p>The drift alert now has a person, a time limit, and a fallback who can act. Rerun the drill on a different day, because the first run may have taught people what to expect.</p>
+<h2>Pass conditions</h2>
+<ul>
+<li>Every alert in the sheet names a role rather than a channel or team inbox.</li>
+<li>Each alert has a time limit and a backup, and the backup has permission to act without asking the first owner.</li>
+<li>A drill produced a recorded acknowledgement time for at least one alert.</li>
+<li>The observer's record names what the responder did next, not only that they saw the alert.</li>
+</ul>
+<h2>A different alert for the second run</h2>
+<p>Give a second pair a new case: a fairness metric that moves between segments, flagged at 11:50 just before a team lunch. Ask them to complete a blank routing row for it and plan the drill in ten minutes. A good answer names a role, sets a limit that fits the lunch gap, and picks a backup. If the pair write "the team will check it", send the row back with the question "which role, and by when?"</p>
+<h2>About Paloren</h2>
+<p>Paloren provides AI strategy and implementation. See the <a href="https://paloren.ai">publisher site</a>.</p>
+</article></main>
+</body>
+</html>
