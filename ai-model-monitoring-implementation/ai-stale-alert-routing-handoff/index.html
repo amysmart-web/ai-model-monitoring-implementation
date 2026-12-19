@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Stale Alert Routing Handoff: Transfer</title>
+<meta name="description" content="Hand over alert routes after a roster change. Compare the expected route with the exception using staged records and a review of the evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-implementation.onrender.com/ai-stale-alert-routing-handoff/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Stale Alert Routing Handoff: Transfer</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>A support desk is passing over an alert configuration whose recipient list lags behind the roster. The receiver needs to prove ownership and bring one stale route back into review.</p>
+<p>Paloren describes its <a href="https://paloren.ai">implementation services</a>.</p>
+</header>
+<h2>Take over the role in the real queue</h2>
+<p>To rehearse the exercise on stale alert routing, prepare the view the receiver will actually use, including any clock or filter that controls the list. Put a completed item and an open item in that view before the handoff begins. Ask the outgoing shift to explain the expected outcome once, then let the receiver open the record and choose the next action without being coached through the interface.</p>
+<p>List the roster change time and the rule&#x27;s last published time next to each other. Give the receiver enough information to distinguish a stale receiver list from a stale schedule.</p>
+<h2>Hand over alert routes after a roster change</h2>
+<table>
+<thead><tr><th>Rehearsal step</th><th>Fictional record and expected handling</th></tr></thead>
+<tbody>
+<tr><td>Ordinary case</td><td>A practice alert reaches the current platform support desk and gets a recorded acknowledgement.</td></tr>
+<tr><td>Exception to introduce</td><td>An older rule sends a different priority alert to a former queue owner.</td></tr>
+<tr><td>Expected decision</td><td>The incoming desk owns the defect and tests the replacement route with a staged signal before requesting deployment.</td></tr>
+<tr><td>Evidence to inspect</td><td>Save rule ID, roster version, destination and acknowledgement time.</td></tr>
+</tbody>
+</table>
+<section class="panel takeaways">
+<h2>Identify which version goes to the receiver</h2>
+<p>Avoid deleting the earlier route before confirming the replacement and its cover.</p>
+<p>After the revision made during the exercise on stale alert routing, ask the receiving role to open the record it would actually use. Compare the revision and the decisive field against the approved versions. If an earlier copy still governs the action, record the path that led to it.</p>
+</section>
+<h2>Rehearse escalation with a second signal</h2>
+<p>Prepare a second event in the exercise on stale alert routing that should follow a different escalation route. Check the original and the second event individually. Note the source and ownership decision for each, especially if their visible labels are similar.</p>
+<h2>Review the result</h2>
+<p>Score three behaviors separately: the receiver can locate the record, can demonstrate the permitted action, and can leave an update the following shift will understand. Each score needs something observable. A missing permission warrants its own work item and an owner while the operating case remains visible. Have the receiver read back the check time and escalation route before calling the transfer complete. Ask the next shift to confirm one alert from their own view.</p>
+<p>Keep a dated screenshot or export of the prior target only as evidence for review. Run a second event from another rule to make sure the replacement fixed the intended route without affecting the other queue. The receiving owner should record both delivery and acknowledgement in the practice incident log.</p>
+<h2>Write the change that reopened review</h2>
+<p>For the exercise on stale alert routing, identify the new information that triggers another decision. Give it a stable source reference and write which earlier conclusion it affects. Keep both versions discoverable so the receiver can reconstruct the order of events.</p>
+<section class="panel action">
+<h2>Rehearse the readback</h2>
+<p>Test the path at the next rotation boundary to see which queue receives the event.</p>
+<p>For the exercise on stale alert routing, compare an event wholly inside the practice window with one that extends past the end. Use the same time convention in both cases. Record which owner must consider the effect after the cutoff and who acknowledges that responsibility.</p>
+</section>
+<h2>About Paloren</h2>
+<p>See <a href="https://paloren.ai">AI implementation work</a> from Paloren.</p>
+</article></main>
+</body>
+</html>
