@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Replay Evidence Handoff: Transfer</title>
+<meta name="description" content="Transfer evidence from a queue replay. Compare the expected route with the exception using staged records and a review of the evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-implementation.onrender.com/ai-replay-evidence-handoff/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Replay Evidence Handoff: Transfer</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An operator is handing over a staged replay after a delayed feed. The next desk needs to see which items actually reached the destination and which still require checks.</p>
+<p>Paloren describes its <a href="https://paloren.ai">implementation services</a>.</p>
+</header>
+<h2>Mark the boundary before the replay</h2>
+<p>For the exercise on replay evidence, start by writing down the last record definitely observed at the destination. Capture its sequence and identifier independently of the position reported by the sender. Give the fixture one completed record before that point and one unresolved record just after it. Use both records when deciding where work can resume. Ask a second person to state the restart point from the resulting worksheet before the replay starts.</p>
+<p>Create a record-by-record reconciliation sheet for the boundary of the replay window. Staff need to distinguish records carried forward and records introduced by rerunning the feed.</p>
+<h2>Transfer evidence from a queue replay</h2>
+<table>
+<thead><tr><th>Rehearsal step</th><th>Fictional record and expected handling</th></tr></thead>
+<tbody>
+<tr><td>Ordinary case</td><td>Sequence 84 has a replay receipt and a confirmed destination record.</td></tr>
+<tr><td>Exception to introduce</td><td>Sequence 85 shows a queue acknowledgement without a destination receipt.</td></tr>
+<tr><td>Expected decision</td><td>Take ownership of sequence 85 as an open reconciliation item before declaring the replay finished.</td></tr>
+<tr><td>Evidence to inspect</td><td>Keep source range, checkpoint, replay attempt and downstream status in the evidence note.</td></tr>
+</tbody>
+</table>
+<section class="panel takeaways">
+<h2>Name the decisive observation</h2>
+<p>Avoid retrying uncertain items until their prior effect is checked.</p>
+<p>The result of the exercise on replay evidence should identify the observation that drove the decision. Include the precise field or record the reviewer consulted. If evidence is contradictory, write down the competing values and the authority needed to choose between them.</p>
+</section>
+<h2>Verify that a linked source still opens</h2>
+<p>From the decision record for the exercise on replay evidence, follow the link used as evidence. Confirm it opens the right version under the intended role. Save a stable reference if the title or location is expected to change.</p>
+<h2>Review the result</h2>
+<p>After the exercise run, compare the affected window in both systems. Look for an unexpected additional record as well as a missing one. Record which item was resent, which was reconciled against an existing effect, and which stayed in review. If the checkpoint changes before reconciliation ends, preserve both positions so a later operator can explain the decision. Include the reason for expanding the window if the initial evidence leaves the boundary uncertain. Ask the receiver to trace sequence 85 using the identifiers in the shift note alone.</p>
+<p>Make the receiving desk work from the regular case link for sequence 85. They should be able to find both the acknowledgement and the absence of a matching committed effect. When a receipt eventually arrives, record whether it represented new work or confirmed an outcome completed before watch changed.</p>
+<h2>Decide where to find incomplete work</h2>
+<p>For the exercise on replay evidence, locate the worklist for items that are incomplete and name the role that checks it. Make one sample pending during the rehearsal. Verify that the record contains enough detail for a different operator to take the next useful step.</p>
+<section class="panel action">
+<h2>Rehearse the readback</h2>
+<p>Stage a second acknowledgement for sequence 84 and show that the receiving desk keeps one confirmed outcome.</p>
+<p>Ask a colleague to open the queue used for the exercise on replay evidence and locate the exception by its recorded reference. Test the default view and the relevant filter. Log any condition that could hide the open item from the team responsible for it.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation work</a>.</p>
+</article></main>
+</body>
+</html>

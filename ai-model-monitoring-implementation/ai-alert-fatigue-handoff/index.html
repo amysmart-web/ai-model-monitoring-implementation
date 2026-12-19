@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Alert Fatigue Handoff: Transfer</title>
+<meta name="description" content="Transfer a noisy alert without silencing a useful signal. Compare the expected route with the exception using staged records and a review of the evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-implementation.onrender.com/ai-alert-fatigue-handoff/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Alert Fatigue Handoff: Transfer</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>A monitoring lead is handing over a watchlist of repeated alerts. The next owner needs to evaluate the noisy rule without losing evidence of a real problem.</p>
+<p>Paloren describes its <a href="https://paloren.ai">AI integration services</a>.</p>
+</header>
+<h2>Read the signal at both ends</h2>
+<p>Prepare the exercise on alert fatigue so the test observer can see the source event and the notice received by the desk. Use the same event identifier across the two views. Write down what the normal signal should look like, including when a lack of new activity is expected. Use an exception that changes delivery or ownership separately from the underlying service behavior.</p>
+<p>Give the incoming desk a clear view of which events were grouped and which required separate response. Count unique incident references alongside notification volume.</p>
+<h2>Transfer a noisy alert without silencing a useful signal</h2>
+<table>
+<thead><tr><th>Rehearsal step</th><th>Fictional record and expected handling</th></tr></thead>
+<tbody>
+<tr><td>Ordinary case</td><td>Signal A16 repeats for the same already acknowledged practice incident.</td></tr>
+<tr><td>Exception to introduce</td><td>A17 shares the same title but comes from a distinct service and has no owner.</td></tr>
+<tr><td>Expected decision</td><td>Group the repeated A16 alerts through the approved route and keep A17 open for triage.</td></tr>
+<tr><td>Evidence to inspect</td><td>Capture rule, source, incident ID and acknowledgement state before any suppression proposal.</td></tr>
+</tbody>
+</table>
+<section class="panel takeaways">
+<h2>Rehearse escalation with a second signal</h2>
+<p>Avoid disabling alert coverage outside the approved review scope.</p>
+<p>Prepare a second event in the exercise on alert fatigue that should follow a different escalation route. Check the original and the second event individually. Note the source and ownership decision for each, especially if their visible labels are similar.</p>
+</section>
+<h2>Check the smallest useful record</h2>
+<p>For the exercise on alert fatigue, ask the reviewer to remove any field they never needed. Retain the source identifier, outcome and the evidence used to reach it. Run the same review again from that reduced record and restore fields only where their absence blocks the next decision.</p>
+<h2>Review the result</h2>
+<p>Track the event time, notification receipt and acknowledgement as separate observations. Give the responder a way to distinguish a broken signal route from a service that is genuinely quiet. If visibility changes during the exercise, save the first and last known observations and keep the case assigned. Review whether the operator can still learn about a new issue while the primary monitor is under investigation. Ask the new owner to show the active exceptions before proposing any change to the rule.</p>
+<p>Give the receiver a simple timeline with alert arrival, acknowledgement and any newly opened case. Record distinct service identifiers alongside similar titles. Review whether grouping changes the available incident history and how an observer could still identify the first alert when comparing the staged issue with later repeats.</p>
+<h2>Agree who can confirm recovery</h2>
+<p>Write down how the owner of the exercise on alert fatigue will tell that the case recovered. Name the source where they can verify the expected change. Build an observation from the resumed path into the exercise so the recovery entry can point to an actual result.</p>
+<section class="panel action">
+<h2>Rehearse the readback</h2>
+<p>Stage a genuine incident during the planned grouping window and check it remains a separate case.</p>
+<p>For the exercise on alert fatigue, include where the receiver can see what has already been authorized and which work still needs a decision. The exercise should leave a practical next action with a clear owner. Have that owner describe the evidence they need before the next change.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren provides <a href="https://paloren.ai">AI project delivery</a>.</p>
+</article></main>
+</body>
+</html>
